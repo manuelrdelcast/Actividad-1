@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solitario 2048</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="app.js" defer></script>
+</head>
+<body>
+
+  <header>
+    <h1>Solitario 2048</h1>
+    <div class="contenedor-puntuacion">Puntos: <span id="pantalla-puntuacion">0</span></div>
+    <button id="btn-reiniciar">Reiniciar Juego</button>
+  </header>
+
+  <main>
+    <section class="controles">
+      <div class="caja-control">
+        <p>Mazo</p>
+        <div class="mazo-cartas">
+          <img id="siguiente-carta" src="assets/carta1.png" class="carta mazo-siguiente" draggable="false" alt="Siguiente">
+          <img id="carta-actual" src="assets/carta2.png" class="carta mazo-actual" draggable="true" alt="Actual">
+        </div>
+      </div>
+      
+      <div class="caja-control">
+        <p>Descartes</p>
+        <div class="zona-descartes">
+          <img id="descarte-0" src="assets/cartaDescarte0.png" class="btn-descarte" draggable="false" alt="Descarte">
+          <img id="descarte-1" src="assets/cartaDescarte0.png" class="btn-descarte" draggable="false" alt="Descarte">
+        </div>
+      </div>
+    </section>
+
+    <section id="tablero">
+      <div class="columna" id="col-0" data-col="0"></div>
+      <div class="columna" id="col-1" data-col="1"></div>
+      <div class="columna" id="col-2" data-col="2"></div>
+      <div class="columna" id="col-3" data-col="3"></div>
+    </section>
+  </main>
+
+</body>
+</html>

@@ -1,0 +1,107 @@
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; }
+
+body { 
+  background-color: #f0f4f1; 
+  color: #2c3e32; 
+  padding: 20px; 
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+header { 
+  display: flex; 
+  justify-content: space-between; 
+  align-items: center;
+  width: 100%; 
+  max-width: 500px; 
+  margin-bottom: 30px; 
+}
+
+.contenedor-puntuacion { font-weight: bold; font-size: 1.2rem; color: #3b8254; }
+button { padding: 8px 16px; cursor: pointer; background: #e65a5a; color: white; border: none; border-radius: 5px; }
+
+.controles { 
+  display: flex; 
+  gap: 50px; 
+  justify-content: center; 
+  margin-bottom: 40px; 
+}
+
+.caja-control { text-align: center; font-weight: bold; font-size: 0.9rem; }
+.caja-control p { margin-bottom: 8px; color: #7a8f81; text-transform: uppercase; letter-spacing: 1px; }
+
+/* ── MAZO SOLAPADO ── */
+.mazo-cartas {
+  position: relative;
+  width: 130px; 
+  height: 140px;
+}
+.mazo-siguiente {
+  position: absolute;
+  top: 0;
+  left: 0; 
+  z-index: 1;
+  filter: brightness(0.8); 
+}
+.mazo-actual {
+  position: absolute;
+  top: 0;
+  left: 45px;
+  z-index: 2;
+  cursor: grab;
+  box-shadow: -2px 0 10px rgba(0,0,0,0.2);
+}
+.mazo-actual:active { cursor: grabbing; }
+
+.zona-descartes { display: flex; gap: 10px; }
+
+/* Tamaños de las imágenes base */
+.carta { width: 99px; height: 140px; object-fit: cover; border-radius: 6px; }
+.btn-descarte { width: 70px; height: 56px; object-fit: cover; cursor: pointer; }
+.btn-descarte.usado { opacity: 0.6; cursor: not-allowed; }
+
+/* ── TABLERO Y COLUMNAS TIPO SOLITARIO ── */
+#tablero { 
+  display: flex; 
+  gap: 15px; 
+}
+
+.columna { 
+  width: 105px; 
+  min-height: 400px; 
+  background-color: transparent; 
+  border: 2px dashed #bbd1c2; 
+  border-radius: 8px; 
+  padding: 2px; 
+  display: flex; 
+  flex-direction: column; 
+  align-items: center; 
+  cursor: pointer; 
+  transition: background-color 0.2s;
+}
+
+/* Efecto visual al arrastrar encima */
+.columna.arrastrar-encima {
+  background-color: #d5e0d8;
+  border-style: solid;
+  border-color: #3b8254;
+}
+
+/* ── SOLAPAMIENTO VERTICAL ── */
+.columna .carta {
+  box-shadow: 0 -2px 5px rgba(0,0,0,0.1); 
+}
+
+.columna .carta:not(:first-child) {
+  margin-top: -105px; 
+}
+
+/* responsive para móviles */
+@media (max-width: 500px) {
+  .carta { width: 65px; height: 92px; }
+  .columna { width: 75px; min-height: 300px; }
+  .columna .carta:not(:first-child) { margin-top: -70px; }
+  .mazo-cartas { width: 90px; height: 92px; }
+  .mazo-siguiente { left: 20px; }
+}
